@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stridefire</title>
+<meta name="claude:search" content="Stridefire is a 3D superhero speedster action game that runs in the browser. You sprint through an open city, run up skyscrapers and across water, slow time, fight gangs and rivals with lightning, rescue people, and play an eight-chapter story, races and combat waves. Dark comic-book look in crimson, amber and electric blue. Works with keyboard and mouse or touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0c0b0e">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<canvas id="over" aria-hidden="true"></canvas>
+
+<div id="hud" hidden>
+  <div id="vitals"><div class="bar hp"><i></i><b></b></div><div class="bar fx"><i></i></div><div id="lvl"></div></div>
+  <div id="mission"><p id="obj"></p><p id="cnt"></p><p id="tmr"></p></div>
+  <canvas id="map" width="320" height="320"></canvas>
+  <div id="place"></div>
+  <div id="boss" hidden><span></span><div class="bar"><i></i></div></div>
+  <div id="combo"><b></b><span>hits</span></div>
+  <div id="speedo"><svg viewBox="0 0 200 120" aria-hidden="true"><g id="ticks"></g><path id="arcbg"/><path id="arc"/></svg><b id="mph">0</b><span>mph</span><em id="tier">Standing</em></div>
+  <ol id="specs"></ol>
+  <div id="prompt" hidden></div>
+</div>
+
+<div id="touch" hidden>
+  <div id="movezone"><div id="stick"><div id="nub"></div></div></div><div id="lookzone"></div>
+  <button data-btn="attack" class="t big a1">Strike</button><button data-btn="jump" class="t a2">Jump</button><button data-btn="sprint" class="t a3">Sprint</button><button data-btn="slide" class="t a4">Slide</button><button data-btn="dash" class="t a5">Dash</button><button data-btn="special" class="t a6" id="tspec">Bolt</button><button data-btn="slip" class="t a7">Slip</button><button data-btn="interact" class="t a8" id="thelp">Help</button><button data-btn="cycle" class="t sm a9">Next</button><button data-btn="rewind" class="t sm a10">Rewind</button><button data-btn="pause" class="t sm a11" aria-label="Pause">II</button>
+</div>
+
+<div id="msgs"><div id="banner"><b></b><span></span></div><div id="tip"></div><div id="toasts"></div></div>
+<div id="talk" hidden><div class="face"></div><div><b></b><p></p></div><button id="talknext">Next</button></div>
+<div id="bars" aria-hidden="true"></div>
+
+<main id="menu" hidden></main>
+<div id="load"><h1>Stridefire</h1><div class="bar"><i></i></div><p id="loadmsg">Loading</p></div>
+<div id="rotate"><p>Turn your phone sideways to play</p><button class="btn" id="upright">Play upright instead</button></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>

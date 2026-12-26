@@ -1,0 +1,8 @@
+// usage: node test/run.mjs script.js  — drives a page headlessly; script gets (page, shot)
+import { createRequire } from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path';
+const { chromium } = createRequire('/opt/node22/lib/node_modules/')('playwright'); const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const srv = http.createServer((q, s) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e) { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'content-type': { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png' }[path.extname(f)] || 'application/octet-stream' }); s.end(d); }); }).listen(0);
+const port = srv.address().port, b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const open = async (url, o = {}) => { const c = await b.newContext({ viewport: { width: 960, height: 540 }, ...o }), p = await c.newPage(); p.setDefaultTimeout(240000); p.on('console', m => console.log('[' + m.type() + ']', m.text().slice(0, 1500))); p.on('pageerror', e => console.log('[ERR]', e.message, (e.stack || '').split('\n').slice(0, 4).join(' | '))); await p.goto(`http://localhost:${port}/${url}`); return p; };
+const shot = async (p, n) => p.screenshot({ path: '/tmp/s_' + n + '.png', timeout: 120000 });
+try { await (await import(path.resolve(process.argv[2]))).default({ open, shot }); } catch (e) { console.log('FAIL', e.message.slice(0, 800)); } await b.close(); srv.close();
