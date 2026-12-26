@@ -1,11 +1,11 @@
 // Graphics presets, per-option overrides and the adaptive resolution governor.
 import { G, SAVE, store, clamp } from './core.js';
 export const PRESETS = {
-  ultra: { res: 1.5, shadow: 2048, shadowR: 130, parts: 1.3, draw: 2200, aa: 2, blur: 10, bloom: 1, tex: 512, fps: 0, pbr: true, interior: true, post: true, clones: 5, crowd: 90, cars: 64, detail: 700, trail: 44, segs: 1800, debris: 90, trees: 700 },
-  high: { res: 1.15, shadow: 2048, shadowR: 110, parts: 1, draw: 1700, aa: 1, blur: 8, bloom: 1, tex: 512, fps: 0, pbr: true, interior: true, post: true, clones: 5, crowd: 70, cars: 52, detail: 520, trail: 40, segs: 1500, debris: 70, trees: 500 },
-  medium: { res: 1, shadow: 1024, shadowR: 75, parts: .6, draw: 1150, aa: 0, blur: 5, bloom: 1, tex: 256, fps: 0, pbr: true, interior: false, post: true, clones: 3, crowd: 40, cars: 34, detail: 300, trail: 32, segs: 1000, debris: 40, trees: 260 },
-  low: { res: .8, shadow: 0, shadowR: 60, parts: .35, draw: 800, aa: 0, blur: 4, bloom: 1, tex: 256, fps: 0, pbr: false, interior: false, post: true, clones: 2, crowd: 24, cars: 22, detail: 190, trail: 24, segs: 650, debris: 24, trees: 140 },
-  verylow: { res: .62, shadow: 0, shadowR: 60, parts: .2, draw: 560, aa: 0, blur: 0, bloom: 0, tex: 128, fps: 30, pbr: false, interior: false, post: false, clones: 0, crowd: 12, cars: 14, detail: 130, trail: 18, segs: 420, debris: 14, trees: 70 },
+  ultra: { res: 1.5, shadow: 2048, shadowR: 130, parts: 1.3, draw: 2200, aa: 2, blur: 10, bloom: 1, tex: 512, fps: 0, pbr: true, interior: true, post: true, clones: 5, crowd: 520, cars: 190, wrecks: 34, detail: 700, trail: 44, segs: 1800, debris: 90, trees: 700 },
+  high: { res: 1.15, shadow: 2048, shadowR: 110, parts: 1, draw: 1700, aa: 1, blur: 8, bloom: 1, tex: 512, fps: 0, pbr: true, interior: true, post: true, clones: 5, crowd: 400, cars: 160, wrecks: 28, detail: 520, trail: 40, segs: 1500, debris: 70, trees: 500 },
+  medium: { res: 1, shadow: 1024, shadowR: 75, parts: .6, draw: 1150, aa: 0, blur: 5, bloom: 1, tex: 256, fps: 0, pbr: true, interior: false, post: true, clones: 3, crowd: 260, cars: 115, wrecks: 18, detail: 300, trail: 32, segs: 1000, debris: 40, trees: 260 },
+  low: { res: .8, shadow: 0, shadowR: 60, parts: .35, draw: 800, aa: 0, blur: 4, bloom: 1, tex: 256, fps: 0, pbr: false, interior: false, post: true, clones: 2, crowd: 150, cars: 75, wrecks: 12, detail: 190, trail: 24, segs: 650, debris: 24, trees: 140 },
+  verylow: { res: .62, shadow: 0, shadowR: 60, parts: .2, draw: 560, aa: 0, blur: 0, bloom: 0, tex: 128, fps: 30, pbr: false, interior: false, post: false, clones: 0, crowd: 64, cars: 44, wrecks: 7, detail: 130, trail: 18, segs: 420, debris: 14, trees: 70 },
 };
 export const PRESET_NAMES = { ultra: 'Ultra', high: 'High', medium: 'Medium', low: 'Low', verylow: 'Very low' };
 export const isTouch = () => matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window && navigator.maxTouchPoints > 0;

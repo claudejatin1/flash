@@ -37,7 +37,7 @@ async function boot() {
 }
 
 function setQuality(first) { // applies everything that can change without a reload
-  const old = G.q; applyQuality(); const q = G.q, sun = G.sky.sun; sun.castShadow = q.shadow > 0; if (sun.shadow.map && sun.shadow.mapSize.x !== q.shadow) { sun.shadow.map.dispose(); sun.shadow.map = null; } sun.shadow.mapSize.setScalar(q.shadow || 512); G.camera.far = Math.max(2600, q.draw * 2.2); if (!first) { for (const k of ['pbr', 'interior', 'segs', 'debris', 'trail', 'crowd', 'cars', 'trees']) q[k] = old[k]; if (q.tex !== old.tex) { buildTextures(q.tex, 4); } G.world.maxCars = q.cars; resize(); } }
+  const old = G.q; applyQuality(); const q = G.q, sun = G.sky.sun; sun.castShadow = q.shadow > 0; if (sun.shadow.map && sun.shadow.mapSize.x !== q.shadow) { sun.shadow.map.dispose(); sun.shadow.map = null; } sun.shadow.mapSize.setScalar(q.shadow || 512); G.camera.far = Math.max(2600, q.draw * 2.2); if (!first) { for (const k of ['pbr', 'interior', 'segs', 'debris', 'trail', 'crowd', 'cars', 'wrecks', 'trees']) q[k] = old[k]; if (q.tex !== old.tex) { buildTextures(q.tex, 4); } G.world.maxCars = q.cars; resize(); } }
 
 // ------------------------------------------------------------------ simulation
 function sim(dt) {
