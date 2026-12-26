@@ -32,7 +32,10 @@ void main(){ vec2 d = vU-uC; vec2 da = d*vec2(uAsp,1.); float r = length(da); ve
     cm.defines = { MB: q.blur }; cm.needsUpdate = true; u.uAsp.value = w / h;
   };
   const pass = (m, t) => { quad.material = m; renderer.setRenderTarget(t); renderer.render(sc, cam); };
+  // these uniforms are eased from their last value, so one bad number would blank the screen for good
+  const heal = { uMb: 0, uCa: 0, uWarp: 0, uFlashW: 0, uHurt: 0, uGray: 0 };
   P.render = (scene, camera) => {
+    for (const k in heal) if (!Number.isFinite(u[k].value)) u[k].value = heal[k]; if (!Number.isFinite(u.uC.value.x + u.uC.value.y)) u.uC.value.set(.5, .5);
     if (!rt) { renderer.setRenderTarget(null); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95; renderer.render(scene, camera); return; }
     renderer.toneMapping = THREE.NoToneMapping; renderer.setRenderTarget(rt); renderer.render(scene, camera); const ac = renderer.autoClear; renderer.autoClear = false;
     let src = rt; if (mips.length) { mips.forEach((m, i) => { down.uniforms.t.value = src.texture; down.uniforms.px.value.set(1 / src.width, 1 / src.height); down.uniforms.th.value = i ? 0 : 1.0; pass(down, m); src = m; }); for (let i = mips.length - 1; i > 0; i--) { up.uniforms.t.value = mips[i].texture; up.uniforms.px.value.set(1 / mips[i].width, 1 / mips[i].height); up.uniforms.k.value = .82; pass(up, mips[i - 1]); } }
