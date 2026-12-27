@@ -12,6 +12,12 @@ npx serve .        # or: python3 -m http.server
 
 Any static host works, GitHub Pages included. It needs WebGL 2 (current Chrome, Edge, Firefox or Safari, on desktop, Android or iOS).
 
+## Install it
+
+On the [live page](https://claudejatin1.github.io/flash/), choose **Install app** or **Add to Home screen** in the browser menu. On an iPhone use Share, then *Add to Home Screen*. The game gets its own icon, opens full screen and works offline.
+
+`manifest.webmanifest`, `icons/` and `sw.js` make this work. `sw.js` fetches new files whenever there is a connection, so it needs no change when the game is updated.
+
 ## Controls
 
 | Action | Keyboard and mouse | Touch |
