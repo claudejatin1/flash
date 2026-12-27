@@ -8,7 +8,16 @@ export const PRESETS = {
   verylow: { res: .62, shadow: 0, shadowR: 60, parts: .2, draw: 560, aa: 0, blur: 0, bloom: 0, tex: 128, fps: 30, pbr: false, interior: false, post: false, clones: 0, crowd: 64, cars: 44, wrecks: 7, detail: 130, trail: 18, segs: 420, debris: 14, trees: 70 },
 };
 export const PRESET_NAMES = { ultra: 'Ultra', high: 'High', medium: 'Medium', low: 'Low', verylow: 'Very low' };
-export const isTouch = () => matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window && navigator.maxTouchPoints > 0;
+// Phones and tablets get the touch controls. A computer never does, even one with a touchscreen: what counts is the
+// main pointer, not whether the screen can be touched. iPads call themselves Macs, but no Mac has a touchscreen.
+const ua = navigator.userAgent, mobile = /Android|iPhone|iPad|iPod/.test(ua) || /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+const detectTouch = () => {
+  const coarse = matchMedia('(pointer: coarse)').matches, mouse = matchMedia('(any-pointer: fine)').matches;
+  return mobile || coarse && !(mouse && /Windows|CrOS/.test(ua));
+};
+let touch; export const isTouch = () => touch ??= detectTouch();
+// A computer can still be taken for a tablet. The first real mouse or keyboard use there settles it.
+export const foundMouse = () => { if (mobile || !isTouch()) return false; touch = false; return true; };
 export function guess() { const t = isTouch(), m = navigator.deviceMemory || 4, c = navigator.hardwareConcurrency || 4; if (t) return m <= 2 || c <= 4 ? 'low' : 'medium'; let gpu = ''; try { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'); gpu = g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER); g.getExtension('WEBGL_lose_context')?.loseContext(); } catch { /* no info */ } if (/swiftshader|llvmpipe|software/i.test(gpu)) return 'verylow'; if (/RTX|RX [67]\d|M[1-9] (Pro|Max|Ultra)/i.test(gpu)) return 'ultra'; if (/Intel|UHD|Iris/i.test(gpu)) return 'medium'; return 'high'; }
 export const defaults = () => ({ preset: guess(), adapt: true, sens: 1, invert: false, music: .55, sfx: .8, shake: 1, follow: true, over: {} });
 export function applyQuality() { const s = SAVE.set ||= defaults(); const q = Object.assign({}, PRESETS[s.preset] || PRESETS.medium, s.over); q.fog = q.draw < 900 ? 900 / q.draw * 1.25 : q.draw < 1300 ? 1.25 : 1; q.scale = 1; G.q = q; return q; }
